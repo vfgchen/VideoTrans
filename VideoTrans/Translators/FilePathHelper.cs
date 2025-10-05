@@ -51,14 +51,14 @@ namespace VideoTrans.Translators
             return $"{basename}-{lang}.wav";
         }
 
-        public string Name_SrtWithLang(string lang)
-        {
-            return $"{basename}-{lang}.srt";
-        }
-
         public string Name_Mp3AudioWithLang(string lang)
         {
             return $"{basename}-{lang}.mp3";
+        }
+
+        public string Name_SrtWithLang(string lang)
+        {
+            return $"{basename}-{lang}.srt";
         }
 
         public string Name_Mp4VideoWithLang(string lang)

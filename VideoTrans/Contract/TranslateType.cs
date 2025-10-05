@@ -24,6 +24,9 @@ namespace VideoTrans.Contract
         [Translator(typeof(IVideoToWavAudioTranslator))]
         VideoToWavAudio,
 
+        [Translator(typeof(IVideoToMp3AudioTranslator))]
+        VideoToMp3Audio,
+
         [Translator(typeof(IWavAudioToFromLangSrtTranslator))]
         WavAudioToFromLangSrt,
 

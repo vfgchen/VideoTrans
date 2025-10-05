@@ -10,8 +10,9 @@
         /// </summary>
         /// <param name="videoPath"></param>
         /// <param name="outputPath"></param>
+        /// <param name="audioType">mp3, wav</param>
         /// <returns></returns>
-        Task<string> ExtractAudioStreamAsync(string videoPath, string outputPath);
+        Task<string> ExtractAudioStreamAsync(string videoPath, string outputPath, string audioType = "wav");
 
         /// <summary>
         /// 提取视频流

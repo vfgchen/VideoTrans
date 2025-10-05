@@ -38,6 +38,7 @@ namespace VideoTrans.App
 
             Services.AddScoped<IVideoToNoAudioTranslator, VideoToNoAudioTranslator>();
             Services.AddScoped<IVideoToWavAudioTranslator, VideoToWavAudioTranslator>();
+            Services.AddScoped<IVideoToMp3AudioTranslator, VideoToMp3AudioTranslator>();
             Services.AddScoped<IWavAudioToFromLangSrtTranslator, WavAudioToFromLangSrtTranslator>();
             Services.AddScoped<IToLangSrtToAudioTranslator, ToLangSrtToAudioTranslator>();
             Services.AddScoped<IVideoAudioSrtsMergeTranslator, VideoAudioSrtsMergeTranslator>();

@@ -23,14 +23,18 @@ namespace VideoTrans.Processors
             return outputPath;
         }
 
-        // 提取wav音频并以16khz输出
+        // 提取音频并以16khz输出
         // ffmpeg -y -i "demo.mp4" -acodec pcm_s16le -ar 16000 "demo-en.wav"
-        public async Task<string> ExtractAudioStreamAsync(string videoPath, string outputPath)
+        public async Task<string> ExtractAudioStreamAsync(
+            string videoPath, string outputPath, string audioType = "wav")
         {
+            var arguments = "mp3".Equals(audioType, StringComparison.OrdinalIgnoreCase)
+                ? $"-y -i \"{videoPath}\" -acodec libmp3lame -ar 16000 \"{outputPath}\""
+                : $"-y -i \"{videoPath}\" -acodec pcm_s16le  -ar 16000 \"{outputPath}\"";
             var processInfo = new ProcessStartInfo
             {
                 FileName = "ffmpeg",
-                Arguments = $"-y -i \"{videoPath}\" -acodec pcm_s16le -ar 16000 \"{outputPath}\"",
+                Arguments = arguments,
                 UseShellExecute = false,
                 CreateNoWindow = false
             };

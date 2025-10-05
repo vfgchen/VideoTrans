@@ -23,7 +23,7 @@ namespace VideoTrans.Translators
             var fromLang = context.FromLang;
 
             var wavAudioPath = filePathHelper.Path_WavAudioWithLang(fromLang);
-            await videoProcessor.ExtractAudioStreamAsync(videoPath, wavAudioPath);
+            await videoProcessor.ExtractAudioStreamAsync(videoPath, wavAudioPath, "wav");
             logger.LogInformation($"提取{fromLang}音频完成: {wavAudioPath}");
             return wavAudioPath;
         }
